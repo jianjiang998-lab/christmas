@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="玫瑰星尘">
 <meta name="theme-color" content="#08030b">
 <meta name="robots" content="noindex,nofollow">
 <title>玫瑰星尘 · Merry Christmas</title>
@@ -217,9 +220,95 @@ main:not(.waiting) #opening,.waiting #play,.waiting #restart,.waiting #note{disp
  #studio{width:145px}
  #launch{letter-spacing:0;font-size:13px;padding:0 8px}
 }
+/* File preview works without executing the animation script. */
+html:not(.ready) main,html:not(.ready) dialog{visibility:hidden}
+html:not(.ready) body{overflow:auto}
+#reader{position:absolute;inset:0;z-index:4;box-sizing:border-box;width:100%;height:100vh;height:100dvh;min-height:370px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(ellipse at center,#351027 0%,#0d0512 61%,#08030a 100%);color:#ffebf3;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+html.ready #reader{display:none}
+.movie{position:relative;flex:1 1 auto;width:100%;min-height:0;overflow:hidden;background:#09030c}
+.movie img,.movie video{position:absolute;display:block;top:0;left:0;width:100%;height:100%;object-fit:contain;background:transparent;border:0;margin:0}
+#showClip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}
+.movie video{visibility:hidden}
+.online,#showClip:checked~.access .advice{display:none}
+#showClip:checked~.access .online{display:block}
+.online a{text-underline-offset:3px;text-decoration:underline}
+#showClip:checked~.movie video{visibility:visible}
+#showClip:checked~.movie picture{display:none}
+.choices{display:flex;align-items:center;gap:10px}
+.choices label{font:500 14px system-ui,sans-serif;display:flex;margin:0;border:1px solid #f4b1d361;min-height:42px;padding:0 14px;align-items:center;justify-content:center;border-radius:24px;cursor:pointer;color:#ffdfed}
+.choices label span:last-child,#showClip:checked~.access label span:first-child{display:none}
+#showClip:checked~.access label span:last-child{display:inline}
+#showClip:focus-visible~.access label{outline:2px solid pink}
+.access{display:flex;align-items:center;justify-content:center;flex-shrink:0;gap:14px;width:100%;padding:17px 12px 21px;background:linear-gradient(105deg,#1d0b19,#160815);box-shadow:inset 0 1px #fcb9dc21}
+.access a{text-decoration:none;color:#fad1e1}
+.panel{max-width:calc(100% - 100px);text-align:left;display:flex;flex-direction:column;align-items:flex-start}
+.access .visit{border:1px solid #ffdbeb;color:#44152a;display:inline-flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap;font-size:15px;min-height:42px;letter-spacing:.04em;font-weight:600;padding:0 16px;border-radius:30px;background:#ffcde1;box-shadow:0 2px 24px #f27ab31f}
+.access .visit::before{content:"";width:0;height:0;border:6px solid transparent;border-left:10px solid #54122c;margin-right:4px}
+.access p{font:14px/1.4 system-ui,sans-serif;color:#f5cbdd;margin:10px 0 3px}
+.access .address{display:block;font:clamp(11px,3.1vw,12px)/1.4 system-ui,sans-serif;color:#fff4f8;word-break:break-all;-webkit-touch-callout:default;user-select:all;-webkit-user-select:all;text-decoration:underline;text-underline-offset:3px}
+.access .scan{display:block;flex-shrink:0;width:92px}
+.scan img{display:block;width:100%;height:auto;background:#fff7fa;image-rendering:pixelated;border-radius:7px}
+@media(max-width:379px){
+ .access{gap:10px;padding:12px 10px 16px}.access .scan{width:80px}.panel{max-width:calc(100% - 90px)}
+ .access p{font-size:12px;margin-top:7px}
+ .access .address{font-size:clamp(10px,3.12vw,11.5px)}
+ .access .visit,.choices label{font-size:13px;padding:0 11px;min-height:40px}
+ .choices{gap:7px}
+}
+@media(max-width:355px){
+ .access .scan{width:74px}.access{gap:7px}.panel{max-width:calc(100% - 81px)}
+}
+@media(orientation:landscape){
+ #reader{flex-direction:row;min-height:265px}
+ .movie{height:100%;flex:0 1 53%}
+ .access{width:47%;flex:1 1 47%;height:100%;padding:14px;flex-direction:column-reverse;gap:18px;background:transparent;box-shadow:none}
+ .access .scan{width:min(27vh,145px)}
+ .panel{align-items:center;max-width:100%;text-align:center}
+}
+@media(max-height:475px) and (orientation:landscape){
+ .access{gap:10px}
+ .access p,.access .address{font-size:12px}
+}
+@media(max-aspect-ratio:1/1) and (max-height:745px){#studio .code:nth-last-child(n+3){display:none}}
+@media(orientation:landscape){nav{right:max(3.45vw,env(safe-area-inset-right),20px)}}
+@media(orientation:landscape) and (max-width:590px){
+ .access{padding:7px}
+ .choices label,.access .visit{font-size:12px;min-height:36px;padding:0 9px;white-space:nowrap}
+ .choices{gap:6px}
+ .access .address{font-size:10px;word-break:normal;overflow-wrap:anywhere}
+}
+@media(max-width:355px){
+ .access p{font-size:11px}
+ .access .address{font-size:10px}
+}
+
+.movie{background:#09030c url(phone.jpg) center / contain no-repeat}
 </style>
 </head>
 <body>
+<section id="reader" aria-label="圣诞树视频与互动入口">
+  <input type="checkbox" id="showClip" aria-label="切换有声视频与动图">
+  <div class="movie">
+    <noscript><picture>
+      <source type="image/webp" media="(prefers-reduced-motion: no-preference)" srcset="phone.webp">
+      <img src="phone.jpg" alt="玫瑰色星尘汇聚成树，光带在树梢绕成一颗心">
+    </picture></noscript>
+    <video id="clip" controls preload="none" playsinline webkit-playsinline x5-playsinline poster="phone.jpg" aria-label="播放有声圣诞树视频" src="phone.mp4"></video>
+  </div>
+  <div class="access">
+    <div class="panel">
+      <div class="choices">
+        <a class="visit" href="https://jianjiang998-lab.github.io/christmas/phone.mp4">播放完整版</a>
+        <label for="showClip"><span>内嵌播放</span><span>返回动图</span></label>
+      </div>
+      <p class="advice">若无法播放，复制网址到 Safari 打开</p>
+      <p class="online"><a href="https://jianjiang998-lab.github.io/christmas/phone.mp4">视频没播放？点这里在线播放</a></p>
+      <a class="address" href="https://jianjiang998-lab.github.io/christmas/">https://jianjiang998-lab.github.io/christmas/</a>
+    </div>
+    <a class="scan" href="https://jianjiang998-lab.github.io/christmas/" aria-label="识别二维码打开圣诞树"><img src="data:image/png;base64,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" alt="圣诞树二维码"></a>
+  </div>
+</section>
+
 <main class="waiting">
 <canvas id="night" aria-hidden="true"></canvas><canvas id="dust" aria-hidden="true"></canvas><canvas id="scene" role="button" tabindex="0" aria-label="轻点播放音乐与圣诞树动画"></canvas>
 <section id="studio" aria-hidden="true"><div class="file">noel.js<span id="seconds">00.0 s</span></div><div id="comment"></div><div id="rows"></div></section>
@@ -322,7 +411,7 @@ function sky(t){
  }
  g.globalAlpha=1;
 }
-let gl=dust.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:true,depth:false,stencil:false});
+let gl=null;try{gl=dust.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:true,depth:false,stencil:false})}catch{}
 let buf,program,vp,cpu,heap=new Float32Array(52000*6),cursor=0;
 function initGPU(){
  if(!gl){cpu=dust.getContext('2d');return}
@@ -728,7 +817,7 @@ let lastCode='',printed=-1;
 function type(part,phrase,start,duration){
  const node=$(part),chars=Array.from(phrase),shown=document.createTextNode(''),rest=document.createElement('span');
  rest.style.visibility='hidden';rest.textContent=phrase;
- node.replaceChildren(shown,rest);node.setAttribute('aria-label',phrase);
+ node.textContent="";node.append(shown,rest);node.setAttribute('aria-label',phrase);
  ink.push({node,chars,start,duration,shown,rest,prev:-1})
 }
 function display(t){
@@ -737,7 +826,7 @@ function display(t){
    $('seconds').textContent='00.0 s';$('comment').textContent='// 送你一场玫瑰色的雪';
    const row=document.createElement('div'),num=document.createElement('span');
    num.textContent='01';row.className='code current';row.append(num,document.createTextNode('const gift = await open();'));
-   $('rows').replaceChildren(row);lastCode='cover'
+   $('rows').textContent='';$('rows').appendChild(row);lastCode='cover'
   }
   return
  }
@@ -750,7 +839,7 @@ function display(t){
  const letters=1+floor((t-events[cur][0])*42);
  const key=cur+'/'+min(letters,events[cur][2].length);
  if(key!==lastCode){
-  const rows=$('rows');rows.replaceChildren();$('comment').textContent='// '+events[cur][1];
+  const rows=$('rows');rows.textContent="";$('comment').textContent='// '+events[cur][1];
   for(let j=max(0,cur-3);j<=cur;j++){
    const div=document.createElement('div'),num=document.createElement('span');
    div.className=j===cur?'code current':'code';num.textContent=String(j+1).padStart(2,'0');
@@ -796,7 +885,8 @@ let finishCenter;
 function size(){
  const rect=main.getBoundingClientRect();
  W=rect.width;H=rect.height;portrait=W/H<=1;
- D=max(1,min(devicePixelRatio||1,2.5,sqrt(3590000/(W*H))));
+ const touch=matchMedia('(pointer:coarse)').matches;
+ D=max(1,min(devicePixelRatio||1,touch?2:2.5,sqrt((touch?2100000:3590000)/(W*H))));
  for(const c of [night,dust,scene]){
   c.width=Math.round(W*D);c.height=Math.round(H*D)
  }
@@ -937,7 +1027,7 @@ function spark(){
 }
 scene.addEventListener('pointerdown',e=>{
  if(active||e.button!==0)return;
- scene.setPointerCapture(e.pointerId);
+ try{scene.setPointerCapture(e.pointerId)}catch{}
  active={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientX,stamp:e.timeStamp,drag:false};spin=0
 });
 scene.addEventListener('pointermove',e=>{
@@ -996,10 +1086,17 @@ $('copy').onclick=async()=>{
 };
 window.addEventListener('hashchange',()=>{readLink();size()});
 let resizeFrame;
-window.addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(size)});
+function scheduleResize(){cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(size)}
+window.addEventListener('resize',scheduleResize);
+window.addEventListener('orientationchange',()=>setTimeout(scheduleResize,230));
+if(window.visualViewport)window.visualViewport.addEventListener('resize',scheduleResize);
 
 
-readLink();build();updateSound();size();state();if(document.fonts)document.fonts.ready.then(size);
+readLink();build();updateSound();size();state();
+document.documentElement.classList.add('ready');
+const backup=document.getElementById('reader');
+if(backup)backup.remove();
+if(document.fonts)document.fonts.ready.then(size);
 })();
 </script>
 </body>
