@@ -8,7 +8,7 @@
 <title>玫瑰星尘 · Merry Christmas</title>
 <meta name="description" content="穿过一场玫瑰色的星雪，送你一棵会心跳的圣诞树。">
 <meta property="og:title" content="送你一棵会心跳的圣诞树">
-<meta property="og:description" content="Merry Christmas · 愿你牵挂的人，这个冬天都好。">
+<meta property="og:description" content="Merry Christmas · 把一颗心挂在树梢，替我悄悄许个愿。愿你岁岁平安，常有欢喜。">
 <meta property="og:image" content="https://jianjiang998-lab.github.io/christmas/christmas.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 50 50' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23ffaace' d='M25 46 6 27C-8 9 12-4 25 10 38-4 58 9 44 27Z'/%3E%3C/svg%3E">
 <style>
@@ -716,7 +716,7 @@ function gift(t){
 }
 
 const main=document.querySelector('main'),card=$('card'),play=$('play'),expand=$('expand'),msg=$('msg'),from=$('from'),hint=$('hint'),link=$('link');
-const standard=['愿你牵挂的人，这个冬天都好。','替他们许愿的时候，','记得给自己也留一个。'].join('\n'),info=hint.textContent;
+const standard=['把一颗心挂在树梢，','替我悄悄许个愿。','愿你岁岁平安，常有欢喜。'].join('\n'),info=hint.textContent;
 let paused=true,t=20.38,last=0,angle=0,spin=0,active=null,frame=0;
 const ink=[],events=[
  [0,'点亮星环','const sky = stars();'],[.42,'点亮星环','const rings = orbit(t);'],[.98,'穿越星门','const portal = crossGate(t);'],
